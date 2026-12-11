@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cream-50: #FFFDF5;
+  --color-cream-100: #FAF5E4;
+  --color-yellow-soft: #FFF4C2;
+  --color-yellow-sidebar: #F8DA72;
+  --color-yellow-gold: #F4C542;
+  --color-yellow-deep: #D9A418;
+  --color-ink: #181818;
+  --color-muted: #6E6D68;
+  --color-hairline: #EBE4D0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFDF5;
+    color: #181818;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    color: #181818;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #EDE6D4;
+  box-shadow: 0 2px 10px rgba(24, 24, 24, 0.03), 0 1px 2px rgba(24, 24, 24, 0.02);
+  transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-surface-interactive:hover {
+  border-color: #E3D7B6;
+  box-shadow: 0 10px 26px rgba(24, 24, 24, 0.06), 0 2px 6px rgba(24, 24, 24, 0.03);
+  transform: translateY(-2px);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDF5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DFD7BE;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C7BC9C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
